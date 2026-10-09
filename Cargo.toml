@@ -1,0 +1,9 @@
+[package]
+name = "vault"
+version = "0.1.0"
+edition = "2021"
+description = "sec-002: secrets boundaries — zeroizing vault, redactor, strict env-file loading, audit without values"
+
+[dependencies]
+zeroize = { version = "1", features = ["derive"] }
+thiserror = "1"
