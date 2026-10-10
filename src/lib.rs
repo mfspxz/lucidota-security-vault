@@ -15,6 +15,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use thiserror::Error;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
+pub mod organelle;
+
 #[derive(Error, Debug, PartialEq, Eq)]
 pub enum VaultError {
     #[error("secret not found")]

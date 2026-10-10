@@ -7,3 +7,7 @@ description = "sec-002: secrets boundaries — zeroizing vault, redactor, strict
 [dependencies]
 zeroize = { version = "1", features = ["derive"] }
 thiserror = "1"
+base64 = "0.22"
+serde_json = "1"
+organelle-manifest = { path = "../../organelles/crates/organelle-manifest" }
+organelle-host = { path = "../../organelles/crates/organelle-host" }
