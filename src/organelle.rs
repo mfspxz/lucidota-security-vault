@@ -278,11 +278,11 @@ mod tests {
         let c = host
             .call(&reader, "va", "contains", serde_json::json!({"name": "api_key"}))
             .expect("contains");
-        assert_eq!(c["contains"], serde_json::json!(true));
+        assert_eq!(c.output["contains"], serde_json::json!(true));
         let names = host.call(&reader, "va", "names", serde_json::json!({})).expect("names");
-        assert_eq!(names["names"], serde_json::json!(["api_key"]));
+        assert_eq!(names.output["names"], serde_json::json!(["api_key"]));
         // names must never carry values
-        assert!(!names.to_string().contains("hunter2"));
+        assert!(!names.output.to_string().contains("hunter2"));
 
         let r = host
             .call(
@@ -295,21 +295,21 @@ mod tests {
                 }),
             )
             .expect("redact");
-        assert_eq!(r["redacted"], serde_json::json!("key=[REDACTED:api_key] ok"));
+        assert_eq!(r.output["redacted"], serde_json::json!("key=[REDACTED:api_key] ok"));
 
         // audit shows the insert; with_secret-driven access would add entries
         let audit = host.call(&reader, "va", "audit", serde_json::json!({})).expect("audit");
-        assert!(audit["entries"].as_array().unwrap().is_empty());
-        assert!(!audit.to_string().contains("hunter2"));
+        assert!(audit.output["entries"].as_array().unwrap().is_empty());
+        assert!(!audit.output.to_string().contains("hunter2"));
 
         let rm = host
             .call(&writer, "va", "remove", serde_json::json!({"name": "api_key"}))
             .expect("remove");
-        assert_eq!(rm["removed"], serde_json::json!(true));
+        assert_eq!(rm.output["removed"], serde_json::json!(true));
         let c2 = host
             .call(&reader, "va", "contains", serde_json::json!({"name": "api_key"}))
             .expect("contains 2");
-        assert_eq!(c2["contains"], serde_json::json!(false));
+        assert_eq!(c2.output["contains"], serde_json::json!(false));
 
         // load_env: strict 0600 file loads; loose perms refused
         let envp = std::env::temp_dir().join("va-org-test.env");
@@ -340,11 +340,11 @@ mod tests {
                 serde_json::json!({"path": envp.to_string_lossy()})
             )
             .expect("load_env");
-        assert_eq!(le["loaded"], serde_json::json!(1));
+        assert_eq!(le.output["loaded"], serde_json::json!(1));
         let cn = host
             .call(&reader, "va", "contains", serde_json::json!({"name": "TOK"}))
             .expect("contains TOK");
-        assert_eq!(cn["contains"], serde_json::json!(true));
+        assert_eq!(cn.output["contains"], serde_json::json!(true));
         // load_env without the capability is denied at the host boundary
         assert!(host
             .call(
