@@ -81,3 +81,14 @@ see full-suite log).
 
 ## Re-attack wave, lane 2 (2026-10-10)
 Mutated re-attack (redteam/tests/reattack_wave2.rs): A5 Debug-exfil HELD (no leaks across string/binary/empty/decoy values, 2 services); A6 F-RT1 pin FINDING-CONFIRMED on 3 new split offsets — WONT-FIX disposition stands.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 2 — LANE 1 (2026-10-10)
+
+**Scope:** resolve organelle-host/hmac build collision + CallOk API fallout.
+**Pin strategy:** hmac 0.12.1 estate-wide — see `~/workspace/dogfood/audit/rollout/HMAC-PIN-STRATEGY.md`.
+
+**This repo:**
+- Commit(s): f892b11
+- Tests: 13/13
+- Change: CallOk API: X[".."] => X.output[".."]; X.to_string() => X.output.to_string() (secrecy assertions now serialize output, not the struct).
+- Method: mechanical, test-only, zero behavior change. Selective staging; lane WIP (if any) left untouched.
